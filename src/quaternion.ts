@@ -163,7 +163,8 @@ export function dot(a: IQuaternion, b: IQuaternion): number {
 }
 
 /**
- * Scales a quaternion to unit length, so that it is a rotation.
+ * Scales a quaternion to unit length, so that it is a rotation, dividing
+ * each component by the length.
  *
  * @param q - Quaternion to normalize.
  * @param target - Optional mutable output object. It may be the operand.
@@ -175,8 +176,7 @@ export function normalize(q: IQuaternion, target?: IQuaternion): IQuaternion {
     if (magnitude === 0) {
         return identity(target);
     }
-    const factor = 1 / magnitude;
-    return set(target ?? create(), q.x * factor, q.y * factor, q.z * factor, q.w * factor);
+    return set(target ?? create(), q.x / magnitude, q.y / magnitude, q.z / magnitude, q.w / magnitude);
 }
 
 /**

@@ -15,6 +15,26 @@ describe("matrix4", () => {
         expect(matrix4.isMatrix4({ length: 16 })).toBe(false);
     });
 
+    it("reads an optional matrix, a missing one being the identity", () => {
+        const values = [2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 0, 1, 2, 3, 1];
+        const target = matrix4.create();
+
+        expect(Array.from(matrix4.from(values))).toEqual(values);
+        expect(Array.from(matrix4.from(undefined))).toEqual(IDENTITY);
+        expect(matrix4.from(values, target)).toBe(target);
+        expect(matrix4.from(undefined, target)).toBe(target);
+        expect(Array.from(target)).toEqual(IDENTITY);
+    });
+
+    it("measures the largest scale along a basis axis, whatever the rotation", () => {
+        const scale = { x: 2, y: 0.5, z: 3 };
+        const rotated = matrix4.compose({ x: 7, y: -8, z: 9 }, quaternion.fromYawPitchRollRadians(0.4, 1.1, -2), scale);
+
+        expect(matrix4.maximumScale(matrix4.create())).toBe(1);
+        expect(matrix4.maximumScale(matrix4.compose(undefined, undefined, { x: -5, y: 1, z: 2 }))).toBe(5);
+        expect(matrix4.maximumScale(rotated)).toBeCloseTo(3, 14);
+    });
+
     it("composes missing members as their neutral value", () => {
         expect(Array.from(matrix4.compose())).toEqual(IDENTITY);
         expect(Array.from(matrix4.compose({ x: 1, y: 2, z: 3 }))).toEqual([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 2, 3, 1]);

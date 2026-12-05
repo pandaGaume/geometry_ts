@@ -181,7 +181,7 @@ export function distance(a: ICartesian3, b: ICartesian3): number {
 }
 
 /**
- * Scales a vector to unit length.
+ * Scales a vector to unit length, dividing each component by the length.
  *
  * @param a - Vector to normalize.
  * @param target - Optional mutable output object. It may be the operand.
@@ -190,7 +190,7 @@ export function distance(a: ICartesian3, b: ICartesian3): number {
  */
 export function normalize(a: ICartesian3, target?: ICartesian3): ICartesian3 {
     const magnitude = length(a);
-    return magnitude === 0 ? set(target ?? create(), 0, 0, 0) : scale(a, 1 / magnitude, target);
+    return magnitude === 0 ? set(target ?? create(), 0, 0, 0) : set(target ?? create(), a.x / magnitude, a.y / magnitude, a.z / magnitude);
 }
 
 /**

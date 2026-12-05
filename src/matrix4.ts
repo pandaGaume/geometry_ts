@@ -57,6 +57,39 @@ export function copy(source: ReadonlyMatrix4, target?: Matrix4): Matrix4 {
 }
 
 /**
+ * Reads an optional matrix, such as a glTF node matrix or a 3D Tiles tile
+ * transform, where a missing value means no transform.
+ *
+ * @param source - Matrix to read, or `undefined`.
+ * @param target - Optional mutable output matrix, used to avoid an allocation.
+ * @returns The target populated with the 16 entries of the source, or with
+ * the identity when the source is missing.
+ */
+export function from(source: ReadonlyMatrix4 | undefined, target?: Matrix4): Matrix4 {
+    return source ? copy(source, target) : identity(target);
+}
+
+/**
+ * Computes the largest scale a matrix applies along one of its basis axes:
+ * the length of the longest of its first three columns.
+ *
+ * For a translation, rotation and scale transform, this is the largest
+ * absolute scale factor, so a sphere of radius `r` is enclosed by a sphere of
+ * radius `r * maximumScale(matrix)` once transformed. A matrix with shear may
+ * stretch more along a direction that is not one of its axes.
+ *
+ * @param matrix - Matrix to measure.
+ * @returns The largest basis column length.
+ */
+export function maximumScale(matrix: ReadonlyMatrix4): number {
+    return Math.max(
+        Math.hypot(matrix[0]!, matrix[1]!, matrix[2]!),
+        Math.hypot(matrix[4]!, matrix[5]!, matrix[6]!),
+        Math.hypot(matrix[8]!, matrix[9]!, matrix[10]!),
+    );
+}
+
+/**
  * Composes an affine transform from a translation, a rotation and a scale.
  *
  * The result is `T(position) * R(orientation) * S(scale)`: a point is scaled
