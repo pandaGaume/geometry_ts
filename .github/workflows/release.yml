@@ -28,7 +28,17 @@ jobs:
           fi
       - run: npm ci
       - run: npm run check
-      - run: npm publish --access public --provenance
+      # A version may already be on npm when it was published by hand before the tag was pushed:
+      # skip the upload then, and still create the GitHub release.
+      - name: Publish unless this version is already on npm
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          if npm view "${name}@${version}" version > /dev/null 2>&1; then
+            echo "${name}@${version} is already on npm; nothing to publish."
+          else
+            npm publish --access public --provenance
+          fi
       - name: Dump npm debug logs on failure
         if: failure()
         run: |
