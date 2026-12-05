@@ -45,6 +45,11 @@ describe("cartesian3", () => {
     it("normalizes, and leaves a zero vector at zero", () => {
         expect(cartesian3.length(cartesian3.normalize({ x: 3, y: 4, z: 12 }))).toBeCloseTo(1, 15);
         expect(cartesian3.normalize({ x: 0, y: 0, z: 0 })).toEqual({ x: 0, y: 0, z: 0 });
+        // Each component is divided by the length: multiplying by its inverse would differ in the last bit here.
+        const length = Math.hypot(3, 3, 6);
+        expect(cartesian3.normalize({ x: 3, y: 3, z: 6 })).toEqual({ x: 3 / length, y: 3 / length, z: 6 / length });
+        const operand = { x: 3, y: 3, z: 6 };
+        expect(cartesian3.normalize(operand, operand)).toEqual({ x: 3 / length, y: 3 / length, z: 6 / length });
     });
 
     it("interpolates and compares with a tolerance", () => {

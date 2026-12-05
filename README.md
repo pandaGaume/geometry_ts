@@ -91,7 +91,7 @@ pose.setWorldPosition(node, { x: 0, y: 0, z: 0 }); // node.position is now { x: 
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `cartesian3` | `create`, `isCartesian3`, `set`, `copy`, `add`, `subtract`, `scale`, `multiply`, `negate`, `dot`, `cross`, `length`, `lengthSquared`, `distance`, `distanceSquared`, `normalize`, `lerp`, `equals` |
 | `quaternion` | `create`, `isQuaternion`, `set`, `identity`, `copy`, `fromAxisAngleRadians`, `fromYawPitchRollRadians`, `multiply`, `conjugate`, `dot`, `normalize`, `rotate`, `slerp`, `equals`                   |
-| `matrix4`    | `create`, `isMatrix4`, `identity`, `copy`, `compose`, `decompose`, `multiply`, `invert`, `translation`, `transformPoint`, `transformDirection`, `equals`                                           |
+| `matrix4`    | `create`, `isMatrix4`, `identity`, `copy`, `from`, `maximumScale`, `compose`, `decompose`, `multiply`, `invert`, `translation`, `transformPoint`, `transformDirection`, `equals`                   |
 | `pose`       | `localMatrix`, `worldMatrix`, `worldPosition`, `setWorldPosition`, `translate`, `worldDistance`                                                                                                    |
 
 Types: `ICartesian2`, `ICartesian3`, `ICartesian4`, `IQuaternion`, `Matrix4`, `ReadonlyMatrix4`, `IPose`, `IPosed`.

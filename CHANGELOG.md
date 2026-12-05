@@ -6,6 +6,15 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+### Added
+
+- `matrix4.from`: reads an optional matrix, a missing one being the identity.
+- `matrix4.maximumScale`: the largest scale a matrix applies along one of its basis axes.
+
+### Changed
+
+- `cartesian3.normalize` and `quaternion.normalize` divide each component by the length instead of multiplying it by the inverse of the length.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added

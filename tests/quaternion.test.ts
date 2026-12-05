@@ -72,8 +72,14 @@ describe("quaternion", () => {
     it("normalizes, and turns a zero quaternion into the identity", () => {
         const q = quaternion.normalize({ x: 0, y: 0, z: 3, w: 4 });
 
-        expect(q).toEqual({ x: 0, y: 0, z: 0.6000000000000001, w: 0.8 });
+        expect(q).toEqual({ x: 0, y: 0, z: 0.6, w: 0.8 });
         expect(quaternion.normalize({ x: 0, y: 0, z: 0, w: 0 })).toEqual({ x: 0, y: 0, z: 0, w: 1 });
+        // Each component is divided by the length: multiplying by its inverse would differ in the last bit here.
+        const length = Math.hypot(3, 6, 7, 11);
+        const expected = { x: 3 / length, y: 6 / length, z: 7 / length, w: 11 / length };
+        const operand = { x: 3, y: 6, z: 7, w: 11 };
+        expect(quaternion.normalize({ x: 3, y: 6, z: 7, w: 11 })).toEqual(expected);
+        expect(quaternion.normalize(operand, operand)).toEqual(expected);
     });
 
     it("interpolates along the shortest arc at constant speed", () => {
